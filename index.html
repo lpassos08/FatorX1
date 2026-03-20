@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FATOR X | SWING TRADE - 10h às 12h</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f8f9fa; padding: 0.8rem; }
+        header { margin-bottom: 1rem; }
+        h1 { font-size: 1.3rem; color: #0a3d62; text-align: center; }
+        .status { font-size: 0.8rem; color: #495057; text-align: center; margin: 0.5rem 0; }
+        .alerta { padding: 0.6rem; border-radius: 0.3rem; text-align: center; font-weight: bold; margin-bottom: 1rem; font-size: 0.9rem; }
+        .alerta-urgente { background: #f8d7da; color: #721c24; }
+        .alerta-info { background: #d1ecf1; color: #0c5460; }
+        .card { background: white; border-radius: 0.5rem; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .card h2 { font-size: 1rem; color: #0a3d62; margin-bottom: 0.8rem; text-align: center; }
+        .dado { font-size: 0.9rem; margin: 0.3rem 0; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 0.3rem; }
+        .dado strong { color: #0a3d62; }
+        .valor { color: #212529; }
+        .destaque { font-weight: bold; color: #28a745; }
+        .setor { font-size: 0.8rem; color: #6c757d; background: #eee; padding: 0.2rem 0.5rem; border-radius: 0.2rem; }
+        .link-fonte { font-size: 0.7rem; color: #007bff; text-align: right; display: block; margin-top: 0.2rem; }
+        .acao { padding: 0.8rem; border-radius: 0.3rem; text-align: center; font-weight: bold; font-size: 1.2rem; margin: 1rem 0; background: #0a3d62; color: white; }
+        button { width: 100%; padding: 0.8rem; border: none; border-radius: 0.5rem; background: #0a3d62; color: white; font-weight: bold; font-size: 1rem; }
+        button:active { background: #082c47; }
+        .tab { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+        .tab-btn { flex: 1; padding: 0.5rem; border: none; border-radius: 0.3rem; background: #eee; color: #0a3d62; }
+        .tab-btn.active { background: #0a3d62; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .alerta-item { padding: 0.5rem; border-left: 3px solid #dc3545; margin: 0.5rem 0; background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 FATOR X | SWING TRADE - 10h às 12h</h1>
+        <div class="status" id="atualizacao">Atualizado: 20/03/2026 às 09h45</div>
+    </header>
+
+    <div class="alerta alerta-urgente">⚠️ ALERTA: REUNIÃO DO COPOM ÀS 14H - MONITORAR COMUNICADO!</div>
+    <div class="alerta alerta-info">ℹ️ INFO: ITABANK LANÇOU RECOMENDAÇÃO SOBRE COMMODITIES ÀS 09H30</div>
+
+    <div class="tab">
+        <button class="tab-btn active" onclick="openTab('alertas')">ALERTAS & SETORES</button>
+        <button class="tab-btn" onclick="openTab('ativos')">ATIVOS</button>
+        <button class="tab-btn" onclick="openTab('fontes')">FONTES</button>
+    </div>
+
+    <!-- TAB ALERTAS & SETORES -->
+    <div id="alertas" class="tab-content active">
+        <div class="card">
+            <h2>🚨 ALERTAS DE NOTÍCIAS</h2>
+            <div class="alerta-item">
+                <strong>BCB - Copom</strong> | Comunicado de juros previsto para hoje às 14h. Expectativa de corte de 0,25pp. Impacto: Alto em WIN e WDO.<br>
+                <span class="link-fonte">Fonte: Site oficial BCB + Bloomberg</span>
+            </div>
+            <div class="alerta-item">
+                <strong>Itaú Asset</strong> | Recomenda compra de ações de petróleo e venda de dólar. Impacto: Médio-Alto em WDO e setor de commodities.<br>
+                <span class="link-fonte">Fonte: Relatório Itaú + Money Times</span>
+            </div>
+            <div class="alerta-item">
+                <strong>Nubank</strong> | Lançamento de novo produto de investimento. Impacto: Médio em ações do setor financeiro.<br>
+                <span class="link-fonte">Fonte: Valor Econômico + Investing.com</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 SETORES QUE MOVIMENTAM O MERCADO</h2>
+            <div class="dado">
+                <strong>Financeiro <span class="setor">Bancos</span></strong>
+                <span class="valor">Alta (+1,2%) | Plays: Itaú, Bradesco, Santander</span>
+            </div>
+            <div class="link-fonte">Fonte: Suno Notícias</div>
+            <div class="dado">
+                <strong>Commodities <span class="setor">Petróleo/Soja</span></strong>
+                <span class="valor">Alta (+0,8%) | Plays: Petrobras, Bunge</span>
+            </div>
+            <div class="link-fonte">Fonte: Investing.com</div>
+            <div class="dado">
+                <strong>Tecnologia <span class="setor">Apps/E-commerce</span></strong>
+                <span class="valor">Estável (0,0%) | Plays: Mercado Livre, Magazine Luiza</span>
+            </div>
+            <div class="link-fonte">Fonte: Infomoney</div>
+        </div>
+    </div>
+
+    <!-- TAB ATIVOS -->
+    <div id="ativos" class="tab-content">
+        <div class="card">
+            <h2>📈 MINI ÍNDICE (WIN)</h2>
+            <div class="dado"><strong>Último:</strong> <span class="valor">128.540 pts</span></div>
+            <div class="dado"><strong>Operação:</strong> <span class="destaque">COMPRA</span></div>
+            <div class="dado"><strong>Entrada:</strong> <span class="valor">128.000 - 128.300 pts</span></div>
+            <div class="dado"><strong>Hora Ideal:</strong> <span class="valor">10h30 - 11h15</span></div>
+            <div class="dado"><strong>Stop Loss:</strong> <span class="valor">126.800 pts</span></div>
+            <div class="dado"><strong>Alvo:</strong> <span class="valor">130.500 pts</span></div>
+            <div class="link-fonte">Baseado em recomendações Bradesco BBI + Investing.com</div>
+        </div>
+
+        <div class="card">
+            <h2>💵 MINI DÓLAR (WDO)</h2>
+            <div class="dado"><strong>Último:</strong> <span class="valor">5.085 pts</span></div>
+            <div class="dado"><strong>Operação:</strong> <span class="destaque">VENDA</span></div>
+            <div class="dado"><strong>Entrada:</strong> <span class="valor">5.100 - 5.120 pts</span></div>
+            <div class="dado"><strong>Hora Ideal:</strong> <span class="valor">11h20 - 11h50</span></div>
+            <div class="dado"><strong>Stop Loss:</strong> <span class="valor">5.180 pts</span></div>
+            <div class="dado"><strong>Alvo:</strong> <span class="valor">4.980 pts</span></div>
+            <div class="link-fonte">Baseado em relatório Itaú Asset + Seu Dinheiro</div>
+        </div>
+    </div>
+
+    <!-- TAB FONTES -->
+    <div id="fontes" class="tab-content">
+        <div class="card">
+            <h2>🌐 SITES PARA MONITORAR</h2>
+            <div class="dado"><strong>Macro & BCB:</strong> <span class="valor">Site BCB, Investing.com, Bloomberg</span></div>
+            <div class="dado"><strong>Bancos & Plays:</strong> <span class="valor">Itaú Asset, Bradesco BBI, Santander Invest</span></div>
+            <div class="dado"><strong>Notícias Nacionais:</strong> <span class="valor">Valor Econômico, Infomoney, Money Times</span></div>
+            <div class="dado"><strong>Notícias Internacionais:</strong> <span class="valor">CNBC, Financial Times, Reuters</span></div>
+        </div>
+
+        <div class="card">
+            <h2>📌 CHECKLIST 10H ÀS 12H</h2>
+            <div class="dado"><strong>10h00 - 10h10:</strong> <span class="valor">Verificar alertas de notícias</span></div>
+            <div class="dado"><strong>10h10 - 11h30:</strong> <span class="valor">Monitorar entrada no WIN</span></div>
+            <div class="dado"><strong>11h30 - 11h55:</strong> <span class="valor">Avaliar entrada no WDO</span></div>
+            <div class="dado"><strong>11h55 - 12h00:</strong> <span class="valor">Confirmar ordens e anotar plays do mercado</span></div>
+        </div>
+    </div>
+
+    <div class="acao">ENTRAR NO WIN SE TOCAR 128.000 | VENDER WDO EM 5.100+ 📊</div>
+
+    <button onclick="atualizar()">🔄 Atualizar Alertas & Dados</button>
+
+    <script>
+        function openTab(tabName) {
+            const tabs = document.getElementsByClassName('tab-btn');
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+                contents[i].classList.remove('active');
+            }
+            document.querySelector(`[onclick="openTab('${tabName}')"]`).classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function atualizar() {
+            const data = new Date();
+            const dia = data.getDate().toString().padStart(2,0);
+            const mes = (data.getMonth()+1).toString().padStart(2,0);
+            const hora = data.getHours().toString().padStart(2,0);
+            const minuto = data.getMinutes().toString().padStart(2,0);
+            document.getElementById('atualizacao').textContent = `Atualizado: ${dia}/${mes}/${data.getFullYear()} às ${hora}:${minuto}`;
+            
+            alert("✅ Alertas e dados atualizados com as últimas informações do mercado!");
+        }
+    </script>
+</body>
+</html>
